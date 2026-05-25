@@ -29,6 +29,24 @@ if has_cmp then
   capabilities = cmp_nvim_lsp.default_capabilities(capabilities)
 end
 
+local border_style = "rounded"
+
+vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
+  border = border_style,
+  focusable = false,
+})
+
+vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, {
+  border = border_style,
+  focusable = false,
+})
+
+vim.diagnostic.config({
+  float = {
+    border = border_style,
+  },
+})
+
 local has_schemastore, schemastore = pcall(require, "schemastore")
 
 local disable_formatting_servers = {
