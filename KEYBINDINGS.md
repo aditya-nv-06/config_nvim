@@ -35,6 +35,16 @@ This file lists the custom keybindings defined in this config.
 | Normal | `<S-h>` | Previous buffer |
 | Normal | `<leader>bd` | Close current buffer |
 
+## Completion
+
+| Mode | Key | Action |
+|---|---|---|
+| Insert | `<C-Space>` | Open completion suggestions manually |
+| Insert | `<C-n>` | Select next completion suggestion |
+| Insert | `<C-p>` | Select previous completion suggestion |
+| Insert | `<CR>` | Confirm selected suggestion only (no auto-select) |
+| Insert | `<Tab>` | Snippet expand/jump (does not move in completion menu) |
+
 ## Git / Tools
 
 | Mode | Key | Action |
