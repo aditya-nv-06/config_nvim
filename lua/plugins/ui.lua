@@ -32,9 +32,15 @@ return {
         },
         hover = {
           enabled = true,
+          opts = {
+            border = "rounded",
+          },
         },
         signature = {
           enabled = true,
+          opts = {
+            border = "rounded",
+          },
         },
       },
 
@@ -45,7 +51,9 @@ return {
     },
 
     config = function(_, opts)
-      require("notify").setup({})
+      require("notify").setup({
+        timeout = 2000,
+      })
       vim.notify = require("notify")
 
       require("noice").setup(opts)

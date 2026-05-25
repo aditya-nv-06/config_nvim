@@ -4,8 +4,12 @@ local luasnip = require("luasnip")
 cmp.setup({
   preselect = cmp.PreselectMode.None,
   completion = {
-    autocomplete = false,
+    autocomplete = { cmp.TriggerEvent.TextChanged },
     completeopt = "menu,menuone,noinsert,noselect",
+  },
+  window = {
+    completion = cmp.config.window.bordered(),
+    documentation = cmp.config.window.bordered(),
   },
   snippet = {
     expand = function(args)

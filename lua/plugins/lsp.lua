@@ -5,7 +5,14 @@ return {
       require("configs.lspconfig")
     end,
   },
-  { "williamboman/mason.nvim", opts = {} },
+  {
+    "williamboman/mason.nvim",
+    opts = {
+      ui = {
+        border = "rounded",
+      },
+    },
+  },
   { "williamboman/mason-lspconfig.nvim", opts = {} },
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
