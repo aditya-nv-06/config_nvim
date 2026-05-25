@@ -38,8 +38,12 @@ return {
         },
         signature = {
           enabled = true,
+          auto_open = {
+            enabled = false,
+          },
           opts = {
             border = "rounded",
+            focusable = false,
           },
         },
       },
@@ -87,6 +91,26 @@ return {
           component_separators = { left = "", right = "" },
           section_separators = { left = "", right = "" },
           globalstatus = true,
+        },
+        winbar = {
+          lualine_c = {
+            {
+              "filename",
+              path = 1,
+              symbols = {
+                modified = " ●",
+                readonly = " ",
+              },
+            },
+          },
+        },
+        inactive_winbar = {
+          lualine_c = {
+            {
+              "filename",
+              path = 1,
+            },
+          },
         },
       })
     end,
