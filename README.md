@@ -1,7 +1,6 @@
-**This repo is supposed to used as config by NvChad users!**
+**This repository is an NvChad-based Neovim configuration.**
 
-- The main nvchad repo (NvChad/NvChad) is used as a plugin by this repo.
-- So you just import its modules , like `require "nvchad.options" , require "nvchad.mappings"`
+- NvChad is loaded as a plugin, and this config imports its options, mappings, and UI defaults.
 - So you can delete the .git from this repo ( when you clone it locally ) or fork it :)
 
 ## IDE-style UI features
@@ -19,10 +18,13 @@
 
 1) Lazyvim starter https://github.com/LazyVim/starter as nvchad's starter was inspired by Lazyvim's . It made a lot of things easier!
 
-## Language support (structured)
+## Language support
 
-- **LSP**: C/C++ (`clangd`), Rust (`rust-analyzer`), JavaScript/TypeScript (`ts_ls`), Prisma (`prismals`), Markdown (`marksman`), YAML (`yamlls`), JSON (`jsonls`), Terraform (`terraformls`, `tflint`), Ansible (`ansiblels`), Bash (`bashls`), Docker (`dockerls`), Jenkinsfile/Groovy (`groovyls`)
-- **Formatting (conform.nvim)**: `stylua`, `prettier`, `clang-format`, `rustfmt`, `terraform_fmt`, `shfmt`
-- **Linting (nvim-lint)**: `eslint_d`, `markdownlint`, `tflint`, `yamllint`, `ansible_lint`, `shellcheck`, `actionlint`
-- **Treesitter parsers** include: C, C++, Rust, JavaScript, TypeScript, TSX, JSON/JSONC, YAML, Markdown, Terraform/HCL, Prisma, Groovy and more
-- **Mason tool installer** auto-installs and manages core LSP servers/formatters/linters
+- **LSP**: JavaScript/TypeScript, HTML/CSS, JSON, Python, Go, Rust, C/C++, Lua, Prisma, Markdown, YAML, Terraform, Ansible, Bash, and Docker
+- **Formatting**: Prettier, Ruff format/import sorting, goimports/gofumpt, rustfmt, clang-format, Stylua, terraform fmt, and shfmt; format on save is enabled
+- **Linting**: ESLint, Ruff, Markdownlint, TFLint, hadolint, ShellCheck, and actionlint; YAML and Ansible diagnostics come from their language servers
+- **Completion**: LSP, paths, buffer words, and LuaSnip snippets, with friendly-snippets and menu-aware Tab/Shift-Tab behavior
+- **UI**: buffer tabs, a global statusline, file-context winbar, diagnostics, and a left-side file explorer
+- **Mason tool installer** installs the configured language servers, formatters, and linters
+- **Requirements**: Neovim 0.12+, a C compiler, and system `clang-format`/`rustfmt`; Mason installs `tree-sitter-cli` for parser setup
+- **Font**: GUI font is set to JetBrainsMono Nerd Font; select the same font and enable ligatures in your terminal for terminal Neovim

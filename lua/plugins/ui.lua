@@ -5,12 +5,13 @@ return {
     dependencies = {
       "MunifTanjim/nui.nvim",
       "rcarriga/nvim-notify",
+      "hrsh7th/nvim-cmp",
     },
 
     opts = {
       cmdline = {
         enabled = true,
-        view = "cmdline_popup",
+        view = "cmdline",
       },
 
       messages = {
@@ -19,7 +20,7 @@ return {
 
       popupmenu = {
         enabled = true,
-        backend = "nui",
+        backend = "cmp",
       },
 
       notify = {
@@ -31,32 +32,28 @@ return {
           enabled = true,
         },
         hover = {
-          enabled = true,
-          opts = {
-            border = "rounded",
-          },
+          enabled = false,
         },
         signature = {
-          enabled = true,
-          auto_open = {
-            enabled = false,
-          },
-          opts = {
-            border = "rounded",
-            focusable = false,
-          },
+          enabled = false,
         },
       },
 
       presets = {
-        command_palette = true,
+        command_palette = false,
         long_message_to_split = true,
       },
     },
 
     config = function(_, opts)
       require("notify").setup({
-        timeout = 2000,
+        timeout = 2500,
+        render = "compact",
+        stages = "fade_in_slide_out",
+        max_width = 60,
+        max_height = 8,
+        top_down = true,
+        background_colour = "#1b1d2b",
       })
       vim.notify = require("notify")
 
@@ -87,10 +84,18 @@ return {
       require("lualine").setup({
         options = {
           icons_enabled = true,
-          theme = "iceberg_dark",
+          theme = "auto",
           component_separators = { left = "", right = "" },
           section_separators = { left = "", right = "" },
           globalstatus = true,
+        },
+        sections = {
+          lualine_a = { "mode" },
+          lualine_b = { "branch", "diff", "diagnostics" },
+          lualine_c = { { "filename", path = 1, symbols = { modified = " ●", readonly = " " } } },
+          lualine_x = { "encoding", "fileformat", "filetype" },
+          lualine_y = { "progress" },
+          lualine_z = { "location" },
         },
         winbar = {
           lualine_c = {
@@ -119,24 +124,33 @@ return {
   { "nvim-tree/nvim-web-devicons" },
 
   {
-    "EdenEast/nightfox.nvim",
-    config = function()
-      vim.cmd.colorscheme("carbonfox")
-    end,
+    "akinsho/bufferline.nvim",
+    lazy = false,
+    version = "*",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    opts = {
+      options = {
+        mode = "buffers",
+        diagnostics = "nvim_lsp",
+        separator_style = "slant",
+        always_show_bufferline = true,
+        show_close_icon = false,
+        offsets = {
+          { filetype = "NvimTree", text = "Explorer", highlight = "Directory", separator = true },
+        },
+      },
+    },
   },
 
   {
     "nvim-tree/nvim-tree.lua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-
-    keys = {
-      { "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "File Explorer" },
-    },
+    cmd = { "NvimTreeToggle", "NvimTreeFocus" },
 
     opts = {
       view = {
         width = 20,
-        side = "right",
+        side = "left",
         preserve_window_proportions = true,
       },
     },

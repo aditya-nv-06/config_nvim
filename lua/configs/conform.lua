@@ -5,6 +5,8 @@ local options = {
     javascriptreact = { "prettier" },
     typescript = { "prettier" },
     typescriptreact = { "prettier" },
+    vue = { "prettier" },
+    svelte = { "prettier" },
     json = { "prettier" },
     jsonc = { "prettier" },
     yaml = { "prettier" },
@@ -16,18 +18,17 @@ local options = {
     c = { "clang-format" },
     cpp = { "clang-format" },
     rust = { "rustfmt" },
-    -- conform.nvim built-in formatter key for `terraform fmt` is `terraform_fmt`.
-    terraform = { "terraform_fmt" },
-    tf = { "terraform_fmt" },
+    python = { "ruff_organize_imports", "ruff_format" },
+    go = { "goimports", "gofumpt" },
     sh = { "shfmt" },
     bash = { "shfmt" },
     zsh = { "shfmt" },
   },
 
-  -- Use configured formatter; if unavailable, fallback to attached LSP formatter.
+  -- Use configured formatter; if unavailable, fallback to the attached LSP formatter.
   format_on_save = {
-    timeout_ms = 800,
-    lsp_fallback = true,
+    timeout_ms = 2000,
+    lsp_format = "fallback",
   },
 }
 

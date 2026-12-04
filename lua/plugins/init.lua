@@ -1,6 +1,2 @@
-return {
-  require("plugins.editor"),
-  require("plugins.tools"),
-  require("plugins.lsp"),
-  require("plugins.ui"),
-}
+-- Lazy.nvim imports every module in this directory; keep this module intentionally empty.
+return {}

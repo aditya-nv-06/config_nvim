@@ -1,52 +1,176 @@
-# Keybindings
+# Neovim Keybinding Reference
 
-This file lists the custom keybindings defined in this config.
+The leader key is **Space**. This reference includes the custom mappings, NvChad mappings, and plugin mappings enabled by this config. `Normal`, `Insert`, `Visual`, and `Terminal` identify the mode in which a mapping works. Neovim's built-in motions and commands are not listed here.
 
-## Core
+## Everyday editing
 
 | Mode | Key | Action |
 |---|---|---|
 | Normal | `;` | Enter command mode (`:`) |
-| Insert | `jk` | Exit insert mode |
+| Insert | `jk` | Return to Normal mode |
+| Normal | `<C-s>` | Save current file |
+| Normal | `<C-c>` | Copy the whole current file to the system clipboard |
+| Normal | `<Esc>` | Clear search highlighting |
+| Insert | `<C-b>` / `<C-e>` | Move to beginning / end of line when completion docs/menu do not use the key |
+| Insert | `<C-h>` / `<C-l>` | Move left / right |
+| Insert | `<C-j>` / `<C-k>` | Move down / up |
+| Normal | `<leader>n` | Toggle line numbers |
+| Normal | `<leader>rn` | Toggle relative line numbers |
+| Normal / Visual | `<leader>/` | Toggle comment on line or selection |
+| Normal | `<leader>ch` | Open NvChad cheatsheet |
+| Normal | `<leader>wK` | Show all mappings in WhichKey |
+| Normal | `<leader>wk` | Search mappings in WhichKey |
 
-## File Explorer
+## Clipboard
 
-| Mode | Key | Action |
-|---|---|---|
-| Normal | `<leader>e` | Toggle NvimTree |
-
-## Telescope
-
-| Mode | Key | Action |
-|---|---|---|
-| Normal | `<leader>ff` | Find files |
-| Normal | `<leader>fa` | Find all files (including hidden + ignored) |
-| Normal | `<leader>fg` | Live grep |
-| Normal | `<leader>fb` | List open buffers |
-| Normal | `<leader>fh` | Help tags |
-| Normal | `<leader>fo` | Recent files |
-| Normal | `<leader>fc` | Grep word under cursor |
-
-## Buffer Navigation
+Neovim is configured to use the terminal's OSC 52 clipboard provider. With `unnamedplus`, regular yanks also use the system clipboard.
 
 | Mode | Key | Action |
 |---|---|---|
-| Normal | `<S-l>` | Next buffer |
-| Normal | `<S-h>` | Previous buffer |
+| Normal / Visual | `<leader>y` | Yank text to the system clipboard |
+| Normal / Visual | `<leader>p` | Paste from the system clipboard |
+
+## Buffers, windows, and quitting
+
+| Mode | Key | Action |
+|---|---|---|
+| Normal | `<leader>b` | Create a new buffer |
+| Normal | `<leader>x` | Close current buffer (NvChad) |
 | Normal | `<leader>bd` | Close current buffer |
+| Normal | `<leader>bo` | Close other unmodified buffers; modified buffers stay open |
+| Normal | `<Tab>` / `<S-Tab>` | Next / previous buffer (NvChad) |
+| Normal | `<S-l>` / `<S-h>` | Next / previous buffer |
+| Normal | `<C-h>` / `<C-j>` / `<C-k>` / `<C-l>` | Move to left / below / above / right window |
+| Normal | `<leader>ws` | Create horizontal split |
+| Normal | `<leader>wv` | Create vertical split |
+| Normal | `<leader>wt` | Move current window into a new tab |
+| Normal | `<leader>wc` | Close current split |
+| Normal | `<leader>wo` | Close other splits |
+| Normal | `<leader>tn` | Create a tab |
+| Normal | `<leader>tc` | Close current tab |
+| Normal | `<leader>tj` / `<leader>tk` | Next / previous tab |
+| Normal | `<leader>q` | Quit current window; quits Neovim if it is the last window |
+| Normal | `<leader>qa` | Quit Neovim |
 
-## Completion
+### Built-in window controls
+
+These are Neovim defaults and work alongside the leader shortcuts above.
 
 | Mode | Key | Action |
 |---|---|---|
-| Insert | `<C-Space>` | Open completion suggestions manually |
-| Insert | `<C-n>` | Select next completion suggestion |
-| Insert | `<C-p>` | Select previous completion suggestion |
-| Insert | `<CR>` | Confirm selected suggestion only (no auto-select) |
-| Insert | `<Tab>` | Snippet expand/jump (does not move in completion menu) |
+| Normal | `<C-w>s` / `<C-w>v` | Create horizontal / vertical split |
+| Normal | `<C-w>h` / `<C-w>j` / `<C-w>k` / `<C-w>l` | Move to left / below / above / right window |
+| Normal | `<C-w>c` / `<C-w>o` | Close current / all other windows |
+| Normal | `<C-w>=` | Make split sizes equal |
+| Normal | `<C-w>+` / `<C-w>-` | Increase / decrease window height |
+| Normal | `<C-w>>` / `<C-w><` | Increase / decrease window width |
+| Normal | `<C-w>T` | Move the current window to a new tab |
 
-## Git / Tools
+### Built-in tab controls
+
+| Mode | Key or command | Action |
+|---|---|---|
+| Normal | `gt` / `gT` | Next / previous tab |
+| Normal | `[count]gt` | Go to tab number `count` (for example, `2gt`) |
+| Command line | `:tabnew` | Create a tab |
+| Command line | `:tabclose` | Close current tab |
+| Command line | `:tabmove [count]` | Move current tab to a position |
+
+Quit and close commands respect unsaved changes and prompt before discarding anything.
+
+## File explorer and search
 
 | Mode | Key | Action |
 |---|---|---|
+| Normal | `<C-n>` | Toggle the file explorer |
+| Normal | `<leader>e` | Focus the file explorer |
+| Normal | `<leader>ff` | Find files |
+| Normal | `<leader>fa` | Find hidden and ignored files |
+| Normal | `<leader>fg` / `<leader>fw` | Search text across files |
+| Normal | `<leader>fc` | Search for the word under the cursor |
+| Normal | `<leader>fz` | Search within the current file |
+| Normal | `<leader>fb` | Find open buffers |
+| Normal | `<leader>fo` | Find recent files |
+| Normal | `<leader>fh` | Search help tags |
+| Normal | `<leader>ma` | Find marks |
+| Normal | `<leader>cm` | Browse Git commits |
+| Normal | `<leader>gt` | Browse Git status |
+| Normal | `<leader>th` | Open the NvChad theme picker |
+
+Inside Telescope, use `<C-j>` / `<C-k>` to move through results, `<C-q>` to send results to the quickfix list, and `q` to close the picker.
+
+## Completion and snippets
+
+| Mode | Key | Action |
+|---|---|---|
+| Insert | `<C-Space>` | Open completion menu manually |
+| Insert | `<C-n>` / `<C-p>` | Open completion if closed; otherwise select next / previous item |
+| Insert | `<Up>` / `<Down>` | Select previous / next completion |
+| Insert | `<C-e>` | Close completion menu |
+| Insert | `<CR>` | Confirm the selected completion; does not auto-select |
+| Insert | `<C-y>` | Confirm the selected completion |
+| Insert / Select | `<Tab>` | Next completion; otherwise expand or jump through snippet fields; otherwise trigger completion after a word |
+| Insert / Select | `<S-Tab>` | Previous completion or jump to the previous snippet field |
+| Insert | `<C-d>` | Open documentation for the selected completion |
+| Insert | `<C-f>` / `<C-b>` | Scroll completion documentation down / up |
+| Command line | `<Tab>` / `<C-z>` | Open or select next command/search completion |
+| Command line | `<S-Tab>` | Select previous command/search completion |
+| Command line | `<C-n>` / `<C-p>` | Select next / previous item when the completion menu is open |
+| Command line | `<C-e>` | Close completion menu |
+| Command line | `<C-y>` | Confirm selected completion |
+
+LSP and snippets have priority. Buffer-word suggestions wait for a five-character prefix and are limited to three items. Completion documentation stays closed until `<C-d>` to keep the menu responsive.
+
+## Language server
+
+These mappings are available in buffers with an attached language server. `K` shows hover documentation and any signature information the server provides.
+
+| Mode | Key | Action |
+|---|---|---|
+| Normal | `gd` | Go to definition |
+| Normal | `gD` | Go to declaration |
+| Normal | `gr` | Find references |
+| Normal | `gI` | Go to implementation |
+| Normal | `<leader>D` | Go to type definition |
+| Normal | `K` | Show hover documentation and signature |
+| Normal | `<leader>ca` | Code actions |
+| Normal | `<leader>lr` | Rename symbol |
+| Normal | `<leader>ra` | Rename using NvChad's rename UI |
+| Normal | `<leader>wa` | Add workspace folder |
+| Normal | `<leader>wr` | Remove workspace folder |
+| Normal | `<leader>wl` | List workspace folders |
+| Normal | `<leader>uh` | Toggle inlay hints |
+| Normal | `<leader>ds` | Send diagnostics to the location list |
+
+## Diagnostics
+
+| Mode | Key | Action |
+|---|---|---|
+| Normal | `<leader>xx` | Toggle all diagnostics in Trouble |
+| Normal | `<leader>xX` | Toggle current-buffer diagnostics in Trouble |
+| Normal | `<leader>cs` | Toggle document symbols in Trouble |
+| Normal | `<leader>cl` | Toggle LSP references/definitions in Trouble |
+| Normal | `<leader>xL` | Toggle location list in Trouble |
+| Normal | `<leader>xQ` | Toggle quickfix list in Trouble |
+
+## Formatting, terminals, and tools
+
+| Mode | Key | Action |
+|---|---|---|
+| Normal / Visual | `<leader>fm` | Format current file or selection |
+| Normal | `<leader>h` | Open a horizontal terminal |
+| Normal | `<leader>v` | Open a vertical terminal |
+| Normal / Terminal | `<A-h>` | Toggle horizontal terminal |
+| Normal / Terminal | `<A-v>` | Toggle vertical terminal |
+| Normal / Terminal | `<A-i>` | Toggle floating terminal |
+| Terminal | `<C-x>` | Leave terminal input mode |
+| Normal | `<leader>pt` | Pick a terminal |
 | Normal | `<leader>lg` | Open LazyGit |
+| Normal | `<leader>mp` | Toggle Markdown preview |
+
+## Quick reminders
+
+- `<leader>` means **Space**. For example, `<leader>ff` is `Space`, then `f`, then `f`.
+- `<C-x>` means hold **Control** and press `x`; `<S-Tab>` means **Shift+Tab**; `<A-h>` means **Alt+h**.
+- The same key can do different things by mode. For example, `<C-n>` toggles the explorer in Normal mode and selects the next completion in Insert mode.
+- Some mappings are buffer-local and only appear after the matching plugin or language server loads.

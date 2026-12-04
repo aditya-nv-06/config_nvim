@@ -1,29 +1,45 @@
 return {
   {
     "neovim/nvim-lspconfig",
+    lazy = false,
+    dependencies = {
+      "williamboman/mason.nvim",
+      "williamboman/mason-lspconfig.nvim",
+      "hrsh7th/cmp-nvim-lsp",
+    },
     config = function()
       require("configs.lspconfig")
     end,
   },
   {
     "williamboman/mason.nvim",
+    lazy = false,
     opts = {
       ui = {
         border = "rounded",
       },
     },
   },
-  { "williamboman/mason-lspconfig.nvim", opts = {} },
+  { "williamboman/mason-lspconfig.nvim", lazy = false, dependencies = { "williamboman/mason.nvim" }, opts = {} },
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
+    lazy = false,
     dependencies = { "williamboman/mason.nvim" },
     opts = {
       ensure_installed = {
         "lua-language-server",
+        "tree-sitter-cli",
         "clangd",
         "rust-analyzer",
+        "pyright",
+        "ruff",
+        "gopls",
         "typescript-language-server",
         "eslint-lsp",
+        "html-lsp",
+        "css-lsp",
+        "tailwindcss-language-server",
+        "emmet-ls",
         "json-lsp",
         "yaml-language-server",
         "ansible-language-server",
@@ -33,19 +49,18 @@ return {
         "marksman",
         "prisma-language-server",
         "dockerfile-language-server",
+        "docker-compose-language-service",
         "taplo",
-        "groovy-language-server",
         "stylua",
+        "goimports",
+        "gofumpt",
         "prettier",
-        "clang-format",
-        "rustfmt",
         "shfmt",
         "actionlint",
-        "ansible-lint",
-        "yamllint",
         "markdownlint",
         "shellcheck",
         "eslint_d",
+        "hadolint",
       },
       auto_update = false,
       run_on_start = true,
@@ -55,7 +70,25 @@ return {
   },
   { "b0o/schemastore.nvim" },
   {
+    "mfussenegger/nvim-lint",
+    event = { "BufReadPost", "BufNewFile" },
+    config = function()
+      require("configs.lint")
+    end,
+  },
+  {
     "hrsh7th/nvim-cmp",
+    event = { "InsertEnter", "CmdlineEnter" },
+    dependencies = {
+      "hrsh7th/cmp-nvim-lsp",
+      "hrsh7th/cmp-buffer",
+      "hrsh7th/cmp-path",
+      "hrsh7th/cmp-cmdline",
+      "L3MON4D3/LuaSnip",
+      "saadparwaiz1/cmp_luasnip",
+      "rafamadriz/friendly-snippets",
+      "windwp/nvim-autopairs",
+    },
     config = function()
       require("configs.cmp")
     end,
@@ -66,4 +99,5 @@ return {
   { "hrsh7th/cmp-cmdline" },
   { "L3MON4D3/LuaSnip" },
   { "saadparwaiz1/cmp_luasnip" },
+  { "rafamadriz/friendly-snippets" },
 }
