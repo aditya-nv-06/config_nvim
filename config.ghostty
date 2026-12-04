@@ -1,0 +1,18 @@
+# A clean, warm dark setup. Keep the installed Monokai Pro Machine palette.
+theme = Monokai Pro Machine
+
+# Crisp text and Nerd Font glyphs for prompts, git status, and tools.
+font-family = JetBrainsMono Nerd Font
+font-size = 12
+
+# Comfortable spacing and a little translucency for a softer modern look.
+window-padding-x = 14
+window-padding-y = 10
+window-padding-balance = true
+background-opacity = 0.88
+
+# A steady block cursor; shell integration recognizes fish automatically.
+cursor-style = block
+cursor-style-blink = false
+shell-integration = fish
+mouse-hide-while-typing = true
