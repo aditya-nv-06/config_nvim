@@ -1,5 +1,28 @@
 return {
   {
+    "stevearc/oil.nvim",
+    cmd = "Oil",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    opts = {
+      default_file_explorer = false,
+      view_options = { show_hidden = true },
+      skip_confirm_for_simple_edits = true,
+    },
+    keys = {
+      { "<leader>fd", "<cmd>Oil<cr>", desc = "Browse working directory" },
+      {
+        "<leader>fD",
+        function()
+          local path = vim.api.nvim_buf_get_name(0)
+          local dir = path ~= "" and vim.fn.fnamemodify(path, ":p:h") or vim.fn.getcwd()
+          require("oil").open(dir)
+        end,
+        desc = "Browse current file directory",
+      },
+    },
+  },
+
+  {
     "nvim-telescope/telescope.nvim",
     dependencies = { "nvim-lua/plenary.nvim" },
     opts = require("configs.telescope"),

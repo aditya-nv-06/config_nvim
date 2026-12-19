@@ -59,4 +59,3 @@ map("n", "<leader>bo", function()
   end
 end, { desc = "Close other unmodified buffers" })
 
-require("cp").setup()

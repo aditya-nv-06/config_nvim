@@ -7,7 +7,7 @@
 
 - Buffer tabs via **bufferline**
 - Enhanced bottom status line via **lualine**
-- Styled file explorer via **nvim-tree**
+- File navigation via **nvim-tree** and a Dired-style directory buffer via **oil.nvim**
 - Improved Telescope UI defaults for a cleaner fuzzy-finder workflow
 
 ## Keybindings
@@ -26,7 +26,7 @@
 - **Completion**: LSP, paths, buffer words, and LuaSnip snippets, with friendly-snippets and menu-aware Tab/Shift-Tab behavior
 - **UI**: buffer tabs, a global statusline, diagnostics, and a left-side file explorer
 - **Mason tool installer** installs the configured language servers, formatters, and linters
-- **C++ practice runner**: In C++ files inside a folder beginning with `dsa`, `<leader>rr` runs the matching `[source.cpp]` section from a shared `input.txt`; `<leader>rt` runs named `[test_caseN]` sections separately and compares matching sections in `output.txt`. Pass/fail counts and mismatches appear in a split in the current tab. See [KEYBINDINGS.md](./KEYBINDINGS.md).
+- **C++ practice runner (nvim-cpp plugin)**: In C++ files inside a folder beginning with `dsa`, `<leader>rr` runs the matching `[source.cpp]` section from a shared `input.txt`; `<leader>rt` runs named `[test_caseN]` sections separately and compares matching sections in `output.txt`. Pass/fail counts and mismatches appear in a split in the current tab. See [KEYBINDINGS.md](./KEYBINDINGS.md).
 
 - **Requirements**: Neovim 0.12+, a C compiler, and system `clang-format`/`rustfmt`; Mason installs `tree-sitter-cli` for parser setup
 - **Font**: GUI font is set to JetBrainsMono Nerd Font; select the same font and enable ligatures in your terminal for terminal Neovim

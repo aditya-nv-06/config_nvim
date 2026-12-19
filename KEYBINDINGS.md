@@ -84,6 +84,8 @@ Quit and close commands respect unsaved changes and prompt before discarding any
 |---|---|---|
 | Normal | `<C-n>` | Toggle the file explorer |
 | Normal | `<leader>e` | Focus the file explorer |
+| Normal | `<leader>fd` | Browse the working directory in a file-list buffer |
+| Normal | `<leader>fD` | Browse the current file's directory |
 | Normal | `<leader>ff` | Find files |
 | Normal | `<leader>fa` | Find hidden and ignored files |
 | Normal | `<leader>fg` / `<leader>fw` | Search text across files |
@@ -97,7 +99,7 @@ Quit and close commands respect unsaved changes and prompt before discarding any
 | Normal | `<leader>gt` | Browse Git status |
 | Normal | `<leader>th` | Open the NvChad theme picker |
 
-Inside Telescope, use `<C-j>` / `<C-k>` to move through results, `<C-q>` to send results to the quickfix list, and `q` to close the picker.
+Inside Telescope, use `<C-j>` / `<C-k>` to move through results, `<C-q>` to send results to the quickfix list, and `q` to close the picker. In the Oil directory buffer, press `<CR>` to open an entry, `-` to go to the parent directory, `~` to change the tab working directory to the current directory, and `g?` for the full key list. You can also run `:Oil {path}` to browse a specific folder.
 
 ## Completion and snippets
 
@@ -115,6 +117,7 @@ Inside Telescope, use `<C-j>` / `<C-k>` to move through results, `<C-q>` to send
 | Insert | `<C-f>` / `<C-b>` | Scroll completion documentation down / up |
 | Command line | `<Tab>` / `<C-z>` | Open or select next command/search completion |
 | Command line | `<S-Tab>` | Select previous command/search completion |
+| Command line | `<Up>` / `<Down>` or `<C-k>` / `<C-j>` | Select previous / next item when the completion menu is open; otherwise keep normal history navigation |
 | Command line | `<C-n>` / `<C-p>` | Select next / previous item when the completion menu is open |
 | Command line | `<C-e>` | Close completion menu |
 | Command line | `<C-y>` | Confirm selected completion |

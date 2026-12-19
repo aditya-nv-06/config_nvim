@@ -153,12 +153,33 @@ cmp.setup({
 
 cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done())
 
+local function cmdline_select(direction)
+  return cmp.mapping(function(fallback)
+    if cmp.visible() then
+      if direction > 0 then
+        cmp.select_next_item()
+      else
+        cmp.select_prev_item()
+      end
+    else
+      fallback()
+    end
+  end, { "c" })
+end
+
+local cmdline_mapping = cmp.mapping.preset.cmdline({
+  ["<Down>"] = cmdline_select(1),
+  ["<Up>"] = cmdline_select(-1),
+  ["<C-j>"] = cmdline_select(1),
+  ["<C-k>"] = cmdline_select(-1),
+})
+
 cmp.setup.cmdline({ "/", "?" }, {
-  mapping = cmp.mapping.preset.cmdline(),
+  mapping = cmdline_mapping,
   sources = { { name = "buffer" } },
 })
 
 cmp.setup.cmdline(":", {
-  mapping = cmp.mapping.preset.cmdline(),
+  mapping = cmdline_mapping,
   sources = cmp.config.sources({ { name = "path" } }, { { name = "cmdline" } }),
 })
