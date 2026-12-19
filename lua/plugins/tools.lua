@@ -37,10 +37,23 @@ return {
       vim.g.mkdp_filetypes = { "markdown" }
       vim.g.mkdp_auto_start = 0
       vim.g.mkdp_auto_close = 0
-      vim.g.mkdp_refresh_slow = 1
+      vim.g.mkdp_refresh_slow = 0
       vim.g.mkdp_open_to_the_world = 0
-      vim.g.mkdp_browser = "brave"
+      vim.g.mkdp_theme = "dark"
+      vim.g.mkdp_combine_preview = 1
+      vim.g.mkdp_combine_preview_auto_refresh = 1
+      vim.g.mkdp_preview_options = {
+        disable_sync_scroll = 0,
+        sync_scroll_type = "middle",
+        hide_yaml_meta = 0,
+        content_editable = false,
+      }
     end,
+    keys = {
+      { "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", desc = "Toggle Markdown preview" },
+      { "<leader>mo", "<cmd>MarkdownPreview<cr>", desc = "Open Markdown preview" },
+      { "<leader>ms", "<cmd>MarkdownPreviewStop<cr>", desc = "Stop Markdown preview" },
+    },
   },
   {
     "akinsho/git-conflict.nvim",

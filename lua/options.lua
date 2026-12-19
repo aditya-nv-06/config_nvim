@@ -8,3 +8,5 @@ vim.o.winborder = "rounded"
 vim.opt.termguicolors = true
 vim.opt.guifont = "JetBrainsMono Nerd Font:h12"
 vim.opt.pumheight = 12
+vim.opt.number = true
+vim.opt.signcolumn = "yes"

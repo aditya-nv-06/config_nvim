@@ -1,5 +1,25 @@
 return {
   {
+    "shellRaining/hlchunk.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    config = function()
+      require("hlchunk").setup({
+        chunk = {
+          enable = true,
+          use_treesitter = true,
+          style = {
+            { fg = "#806d9c" },
+            { fg = "#c21f30" },
+          },
+        },
+        indent = { enable = false },
+        line_num = { enable = false },
+        blank = { enable = false },
+      })
+    end,
+  },
+
+  {
     "folke/noice.nvim",
     event = "VeryLazy",
     dependencies = {
@@ -88,34 +108,15 @@ return {
           component_separators = { left = "", right = "" },
           section_separators = { left = "", right = "" },
           globalstatus = true,
+          refresh = { statusline = 1000 },
         },
         sections = {
           lualine_a = { "mode" },
           lualine_b = { "branch", "diff", "diagnostics" },
           lualine_c = { { "filename", path = 1, symbols = { modified = " ●", readonly = " " } } },
-          lualine_x = { "encoding", "fileformat", "filetype" },
+          lualine_x = { "encoding", "fileformat", "filetype", { require("cp").statusline, color = { fg = "#e0af68", gui = "bold" } } },
           lualine_y = { "progress" },
-          lualine_z = { "location" },
-        },
-        winbar = {
-          lualine_c = {
-            {
-              "filename",
-              path = 1,
-              symbols = {
-                modified = " ●",
-                readonly = " ",
-              },
-            },
-          },
-        },
-        inactive_winbar = {
-          lualine_c = {
-            {
-              "filename",
-              path = 1,
-            },
-          },
+          lualine_z = { "location", function() return os.date("%Y-%m-%d %H:%M") end },
         },
       })
     end,

@@ -167,6 +167,49 @@ These mappings are available in buffers with an attached language server. `K` sh
 | Normal | `<leader>pt` | Pick a terminal |
 | Normal | `<leader>lg` | Open LazyGit |
 | Normal | `<leader>mp` | Toggle Markdown preview |
+| Normal | `<leader>mo` | Open Markdown preview |
+| Normal | `<leader>ms` | Stop Markdown preview |
+| Normal (C++ buffer under a `dsa*` folder) | `<leader>rr` | Compile and run using `input.txt`, then show actual output; otherwise opens an interactive terminal |
+| Normal (C++ buffer under a `dsa*` folder) | `<leader>rt` | Run test cases and report pass count plus details for failures |
+| Normal (C++ buffer under a `dsa*` folder) | `<leader>cpw` | Start or stop the DSA stopwatch |
+| Normal (C++ buffer under a `dsa*` folder) | `<leader>cpt` | Start a DSA countdown timer in minutes |
+| Normal (C++ buffer under a `dsa*` folder) | `<leader>cpr` | Reset the countdown to its original duration |
+
+### C++ practice runner
+
+The runner is enabled only for C++ files inside a directory whose name starts with `dsa` (for example, `dsa`, `dsa-practice`, or a subfolder inside either). Its mappings appear only in those buffers. It uses C++17 with optimization and common warnings, and saves the executable under Neovim's cache directory. `<leader>cpw` toggles a stopwatch and reports elapsed time when stopped; `<leader>cpt` prompts for a countdown duration in minutes (decimals are allowed), and `<leader>cpr` resets it to its original duration. The `:CPStopwatch`, `:CPTimer`, and `:CPResetTimer` commands provide the same actions. `<leader>rr` runs beside-source `input.txt` and displays actual output in a split; if that file is missing, it opens an interactive terminal. For `:CPTest`, add matching `[test_case1]`, `[test_case2]`, … `[test_caseN]` sections inside the source file's section in both `input.txt` and `output.txt`. Any number of numbered cases is supported, and each case can contain multiple lines. The runner matches sections by name and reports duplicate or missing input/output sections as failures. If named sections are omitted, each non-empty input line is one case; use `---` to separate multi-line input cases. Results appear in a split in the current tab with total, passed, and failed counts visible at the top. Share one pair of files across C++ programs by adding a section named after each source file to both files:
+
+```text
+// input.txt
+[sum.cpp]
+[test_case1]
+2 3
+[test_case2]
+4 5
+[product.cpp]
+[test_case1]
+2 3
+[test_case2]
+4 5
+```
+
+```text
+// output.txt (expected results)
+[sum.cpp]
+[test_case1]
+5
+[test_case2]
+9
+[product.cpp]
+[test_case1]
+6
+[test_case2]
+20
+```
+
+The runner uses only the section matching the current C++ filename. Files without sections still work as a single shared case. For separate runs, create `tests/<case-name>/input.txt` and `tests/<case-name>/output.txt`; those files can also use source-name sections. `<leader>rt` reports the passed/total count. Failed cases and their expected/actual output or runtime errors appear in a result split in the current tab. Output comparison ignores trailing spaces on lines and extra blank lines at the end.
+
+Commands `:CPRun` and `:CPTest` provide the same actions. A C++ compiler (`g++` or `clang++`) must be available on `PATH`.
 
 ## Quick reminders
 

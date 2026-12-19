@@ -10,9 +10,6 @@ map("i", "jk","<ESC>")
 -- OSC 52 provides the system clipboard in terminals such as Alacritty.
 map({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 map({ "n", "x" }, "<leader>p", '"+p', { desc = "Paste from system clipboard" })
--- Example mapping for mapping.lua
-map("n", "<leader>mp", "<CMD>MarkdownPreviewToggle<CR>", { desc = "Toggle Markdown Preview" })
-
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
 -- Use commands so the mappings also work while Telescope is still lazy-loaded.
@@ -61,3 +58,5 @@ map("n", "<leader>bo", function()
     vim.notify("Kept modified buffers open: " .. table.concat(skipped, ", "), vim.log.levels.WARN)
   end
 end, { desc = "Close other unmodified buffers" })
+
+require("cp").setup()
