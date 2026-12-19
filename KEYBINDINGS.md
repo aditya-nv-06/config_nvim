@@ -1,6 +1,23 @@
 # Neovim Keybinding Reference
 
-The leader key is **Space**. This reference includes the custom mappings, NvChad mappings, and plugin mappings enabled by this config. `Normal`, `Insert`, `Visual`, and `Terminal` identify the mode in which a mapping works. Neovim's built-in motions and commands are not listed here.
+The leader key is **Space**. This config uses a Doom Emacs-inspired command layout: start with Space and WhichKey shows the available groups and actions. `Normal`, `Insert`, `Visual`, and `Terminal` identify the mode in which a mapping works. Neovim's built-in motions and commands are not listed here.
+
+## Space menu
+
+| Prefix | Group |
+|---|---|
+| `<leader>f` | Files and file browser |
+| `<leader>p` | Project files and search |
+| `<leader>s` | Search buffers, help, marks, and project text |
+| `<leader>b` | Buffers |
+| `<leader>w` | Windows and tabs |
+| `<leader>c` | Code actions, rename, and formatting |
+| `<leader>d` | Diagnostics |
+| `<leader>x` | Trouble lists |
+| `<leader>g` | Git |
+| `<leader>o` | Open tools, including the terminal |
+
+Press **Space** and pause to see the menu. Prefixes and descriptions are attached to mappings, so plugin commands appear as their plugins load.
 
 ## Everyday editing
 
@@ -8,7 +25,7 @@ The leader key is **Space**. This reference includes the custom mappings, NvChad
 |---|---|---|
 | Normal | `;` | Enter command mode (`:`) |
 | Insert | `jk` | Return to Normal mode |
-| Normal | `<C-s>` | Save current file |
+| Normal / Insert | `<C-s>` | Save current file |
 | Normal | `<C-c>` | Copy the whole current file to the system clipboard |
 | Normal | `<Esc>` | Clear search highlighting |
 | Insert | `<C-b>` / `<C-e>` | Move to beginning / end of line when completion docs/menu do not use the key |
@@ -28,7 +45,7 @@ Neovim is configured to use the terminal's OSC 52 clipboard provider. With `unna
 | Mode | Key | Action |
 |---|---|---|
 | Normal / Visual | `<leader>y` | Yank text to the system clipboard |
-| Normal / Visual | `<leader>p` | Paste from the system clipboard |
+| Normal / Visual | `<leader>Y` | Paste from the system clipboard |
 
 ## Buffers, windows, and quitting
 
@@ -90,6 +107,17 @@ Quit and close commands respect unsaved changes and prompt before discarding any
 | Normal | `<leader>fa` | Find hidden and ignored files |
 | Normal | `<leader>fg` / `<leader>fw` | Search text across files |
 | Normal | `<leader>fc` | Search for the word under the cursor |
+| Normal | `<leader>fr` / `<leader>fo` | Find recent files |
+| Normal | `<leader>fp` | Find recent files |
+| Normal | `<leader>fz` | Search within the current file |
+| Normal | `<leader>sh` | Search help tags |
+| Normal | `<leader>sg` | Search project text |
+| Normal | `<leader>sw` | Search for the word under the cursor |
+| Normal | `<leader>sb` | Search open buffers |
+| Normal | `<leader>sm` | Search marks |
+| Normal | `<leader>pf` / `<leader>ps` | Project files / project text search |
+| Normal | `<leader>.` | Find a file (Doom-style quick find) |
+| Normal | `<leader>,` | Switch buffer |
 | Normal | `<leader>fz` | Search within the current file |
 | Normal | `<leader>fb` | Find open buffers |
 | Normal | `<leader>fo` | Find recent files |
@@ -161,17 +189,22 @@ These mappings are available in buffers with an attached language server. `K` sh
 | Mode | Key | Action |
 |---|---|---|
 | Normal / Visual | `<leader>fm` | Format current file or selection |
-| Normal | `<leader>h` | Open a horizontal terminal |
-| Normal | `<leader>v` | Open a vertical terminal |
-| Normal / Terminal | `<A-h>` | Toggle horizontal terminal |
-| Normal / Terminal | `<A-v>` | Toggle vertical terminal |
-| Normal / Terminal | `<A-i>` | Toggle floating terminal |
-| Terminal | `<C-x>` | Leave terminal input mode |
-| Normal | `<leader>pt` | Pick a terminal |
+| Normal | `<leader>cf` | Format current buffer |
+| Normal | `<leader>cr` | Rename symbol |
+| Normal | `<leader>ca` | Code action |
+| Normal | `<leader>dd` | Show diagnostics on current line |
+| Normal | `<leader>dn` / `<leader>dp` | Next / previous diagnostic |
+| Normal | `<leader>dt` | Toggle diagnostics list |
+| Normal | `<leader>ot` or `<leader>'` | Toggle the integrated bottom terminal |
+| Terminal | `<C-\\><C-n>` | Leave terminal input mode |
+| Command line | `:TerminalToggle` | Toggle the integrated terminal |
 | Normal | `<leader>lg` | Open LazyGit |
+| Normal | `<leader>gg` | Open LazyGit |
 | Normal | `<leader>mp` | Toggle Markdown preview |
 | Normal | `<leader>mo` | Open Markdown preview |
 | Normal | `<leader>ms` | Stop Markdown preview |
+
+The terminal uses Neovim's built-in shell terminal. Type shell commands in it as you would in a regular terminal; toggling it hides the window while keeping a running shell available for the next toggle.
 | Normal (C++ buffer under a `dsa*` folder) | `<leader>rr` | Compile and run using `input.txt`, then show actual output; otherwise opens an interactive terminal |
 | Normal (C++ buffer under a `dsa*` folder) | `<leader>rt` | Run test cases and report pass count plus details for failures |
 | Normal (C++ buffer under a `dsa*` folder) | `<leader>cpw` | Start or stop the DSA stopwatch |

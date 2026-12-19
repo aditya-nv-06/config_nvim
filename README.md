@@ -1,6 +1,8 @@
-**This repository is an NvChad-based Neovim configuration.**
+**A Doom Emacs-inspired Neovim configuration, built on NvChad.**
 
 - NvChad is loaded as a plugin, and this config imports its options, mappings, and UI defaults.
+- Space is the command key: which-key reveals grouped file, project, search, code, Git, window, and diagnostics commands as you type.
+- Telescope, Trouble, Oil, and LazyGit provide the main navigation and project workflow, with a dashboard for starting sessions.
 - So you can delete the .git from this repo ( when you clone it locally ) or fork it :)
 
 ## IDE-style UI features
@@ -12,7 +14,7 @@
 
 ## Keybindings
 
-- Custom keymaps are documented in [KEYBINDINGS.md](./KEYBINDINGS.md)
+- Custom keymaps and the Space menu are documented in [KEYBINDINGS.md](./KEYBINDINGS.md)
 
 # Credits
 
