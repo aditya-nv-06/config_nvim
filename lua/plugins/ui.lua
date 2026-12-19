@@ -1,5 +1,11 @@
 return {
   {
+    "MarcusSanchez/crease.nvim",
+    event = "VeryLazy",
+    opts = {},
+  },
+
+  {
     "shellRaining/hlchunk.nvim",
     event = { "BufReadPre", "BufNewFile" },
     config = function()
@@ -114,7 +120,7 @@ return {
           lualine_a = { "mode" },
           lualine_b = { "branch", "diff", "diagnostics" },
           lualine_c = { { "filename", path = 1, symbols = { modified = " ●", readonly = " " } } },
-          lualine_x = { "encoding", "fileformat", "filetype", { require("nvim-cpp").statusline, color = { fg = "#e0af68", gui = "bold" } } },
+          lualine_x = { "encoding", "fileformat", "filetype" },
           lualine_y = { "progress" },
           lualine_z = { "location", function() return os.date("%Y-%m-%d %H:%M") end },
         },
