@@ -1,19 +1,21 @@
 "$schema" = 'https://starship.rs/config-schema.json'
-palette = 'monokai'
+palette = 'nvim'
 add_newline = false
 
 format = '''
 $time \[$username@$hostname\] \($directory\)$git_branch$git_status$python$nodejs$rust$golang$cmd_duration
 $character'''
 
-[palettes.monokai]
-blue = '#66D9EF'
-green = '#A6E22E'
-purple = '#AE81FF'
-pink = '#F92672'
-yellow = '#E6DB74'
-muted = '#75715E'
-red = '#F92672'
+[palettes.nvim]
+background = '#1b1d2b'
+foreground = '#c0caf5'
+blue = '#7aa2f7'
+cyan = '#7dcfff'
+green = '#9ece6a'
+purple = '#bb9af7'
+yellow = '#e0af68'
+red = '#f7768e'
+muted = '#565f89'
 
 [directory]
 style = 'bold blue'
@@ -32,7 +34,7 @@ truncation_length = 28
 truncation_symbol = '…'
 
 [git_status]
-style = 'bold pink'
+style = 'bold red'
 format = '([$all_status$ahead_behind]($style) )'
 conflicted = '⚡'
 ahead = '⇡${count}'
@@ -78,11 +80,13 @@ format = '[$time]($style)'
 
 [username]
 show_always = true
-format = '$user'
+style_user = 'bold cyan'
+format = '[$user]($style)'
 
 [hostname]
 ssh_only = false
-format = '$hostname'
+style = 'bold purple'
+format = '[@$hostname]($style)'
 
 [character]
 success_symbol = '[❯](bold green) '
